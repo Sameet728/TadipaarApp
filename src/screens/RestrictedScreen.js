@@ -7,9 +7,13 @@ import {
   ActivityIndicator,
   TouchableOpacity,
   Linking,
+<<<<<<< HEAD
   StatusBar,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+=======
+} from 'react-native';
+>>>>>>> a25218992487378809772ad7ab17646154f81fac
 import Colors from '../constants/colors';
 import API from '../api/api';
 import { getToken } from '../utils/storage';
@@ -32,13 +36,26 @@ const RestrictedScreen = () => {
       });
 
       setOrderInfo({
+<<<<<<< HEAD
         orderId: res.data.orderId,
         startDate: res.data.startDate,
         endDate: res.data.endDate,
+=======
+        startDate: res.data.startDate,
+        endDate: res.data.endDate,
+        orderId: res.data.orderId,
+>>>>>>> a25218992487378809772ad7ab17646154f81fac
       });
 
       setAreas(res.data.areas || []);
     } catch (err) {
+<<<<<<< HEAD
+=======
+      console.log(
+        'Areas error:',
+        err?.response?.data || err.message
+      );
+>>>>>>> a25218992487378809772ad7ab17646154f81fac
       setAreas([]);
     } finally {
       setLoading(false);
@@ -50,6 +67,10 @@ const RestrictedScreen = () => {
     return new Date(date).toLocaleDateString();
   };
 
+<<<<<<< HEAD
+=======
+  // 🗺️ OPEN GOOGLE MAPS (NO API KEY)
+>>>>>>> a25218992487378809772ad7ab17646154f81fac
   const openMap = (lat, lng) => {
     const url = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
     Linking.openURL(url);
@@ -57,13 +78,20 @@ const RestrictedScreen = () => {
 
   if (loading) {
     return (
+<<<<<<< HEAD
       <SafeAreaView style={styles.safe}>
         <ActivityIndicator size="large" color={Colors.primary} />
       </SafeAreaView>
+=======
+      <View style={styles.center}>
+        <ActivityIndicator size="large" color={Colors.primary} />
+      </View>
+>>>>>>> a25218992487378809772ad7ab17646154f81fac
     );
   }
 
   return (
+<<<<<<< HEAD
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
       <StatusBar barStyle="dark-content" />
 
@@ -163,12 +191,63 @@ const RestrictedScreen = () => {
         )}
       </View>
     </SafeAreaView>
+=======
+    <View style={styles.container}>
+      <Text style={styles.title}>Restricted Areas</Text>
+
+      <FlatList
+        data={areas}
+        keyExtractor={(item) => item._id.toString()}
+        renderItem={({ item }) => (
+          <View style={styles.card}>
+            <Text style={styles.area}>{item.areaName}</Text>
+
+            {orderInfo && (
+              <View style={styles.periodBox}>
+                <Text style={styles.periodTitle}>
+                  Externment Period
+                </Text>
+                <Text style={styles.periodText}>
+                  Start: {formatDate(orderInfo.startDate)}
+                </Text>
+                <Text style={styles.periodText}>
+                  End: {formatDate(orderInfo.endDate)}
+                </Text>
+              </View>
+            )}
+
+            <Text style={styles.meta}>
+              Radius: {item.radiusKm} km
+            </Text>
+            <Text style={styles.meta}>
+              Created: {formatDate(item.createdAt)}
+            </Text>
+
+            <Text style={styles.warning}>
+              ⚠️ Stay outside this area
+            </Text>
+
+            {/* ✅ VIEW LOCATION BUTTON */}
+            <TouchableOpacity
+              style={styles.mapBtn}
+              onPress={() => openMap(item.latitude, item.longitude)}
+            >
+              <Text style={styles.mapBtnText}>
+                📍 View Location
+              </Text>
+            </TouchableOpacity>
+          </View>
+        )}
+      />
+    </View>
+>>>>>>> a25218992487378809772ad7ab17646154f81fac
   );
 };
 
 export default RestrictedScreen;
 
 const styles = StyleSheet.create({
+<<<<<<< HEAD
   safe: {
     flex: 1,
     backgroundColor: '#f4f7fb',
@@ -338,5 +417,67 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     fontSize: 12,
     letterSpacing: 0.5,
+=======
+  container: {
+    flex: 1,
+    backgroundColor: Colors.background,
+    padding: 24,
+  },
+  center: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: Colors.primary,
+    marginBottom: 16,
+  },
+  card: {
+    backgroundColor: '#fff',
+    padding: 20,
+    borderRadius: 12,
+    marginBottom: 12,
+    elevation: 3,
+  },
+  area: {
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  periodBox: {
+    backgroundColor: '#FFF3E0',
+    padding: 10,
+    borderRadius: 8,
+    marginVertical: 10,
+  },
+  periodTitle: {
+    fontWeight: 'bold',
+    color: Colors.primary,
+  },
+  periodText: {
+    fontSize: 13,
+    color: '#444',
+  },
+  meta: {
+    marginTop: 4,
+    color: '#555',
+  },
+  warning: {
+    marginTop: 10,
+    color: '#D32F2F',
+    fontWeight: 'bold',
+  },
+  mapBtn: {
+    marginTop: 12,
+    backgroundColor: Colors.primary,
+    paddingVertical: 10,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  mapBtnText: {
+    color: '#fff',
+    fontWeight: 'bold',
+>>>>>>> a25218992487378809772ad7ab17646154f81fac
   },
 });

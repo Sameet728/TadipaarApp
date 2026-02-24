@@ -1,4 +1,5 @@
 import React from 'react';
+<<<<<<< HEAD
 import {
   View,
   Text,
@@ -8,10 +9,14 @@ import {
   ScrollView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+=======
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+>>>>>>> a25218992487378809772ad7ab17646154f81fac
 import Colors from '../constants/colors';
 
 const CriminalHome = ({ navigation }) => {
   return (
+<<<<<<< HEAD
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
       <StatusBar barStyle="dark-content" />
 
@@ -79,12 +84,33 @@ const CriminalHome = ({ navigation }) => {
         </View>
       </View>
     </SafeAreaView>
+=======
+    <View style={styles.container}>
+      <Text style={styles.title}>Welcome</Text>
+      <Text style={styles.subtitle}>Externed Person Dashboard</Text>
+
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => navigation.navigate('CheckIn')}
+      >
+        <Text style={styles.buttonText}>DAILY CHECK-IN</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.buttonOutline}
+        onPress={() => navigation.navigate('History')}
+      >
+        <Text style={styles.buttonOutlineText}>VIEW HISTORY</Text>
+      </TouchableOpacity>
+    </View>
+>>>>>>> a25218992487378809772ad7ab17646154f81fac
   );
 };
 
 export default CriminalHome;
 
 const styles = StyleSheet.create({
+<<<<<<< HEAD
   safe: {
     flex: 1,
     backgroundColor: '#f4f7fb',
@@ -231,3 +257,45 @@ const styles = StyleSheet.create({
     letterSpacing: 0.4,
   },
 });
+=======
+  container: {
+    flex: 1,
+    backgroundColor: Colors.background,
+    justifyContent: 'center',
+    padding: 24,
+  },
+  title: {
+    fontSize: 26,
+    fontWeight: 'bold',
+    color: Colors.primary,
+    textAlign: 'center',
+  },
+  subtitle: {
+    textAlign: 'center',
+    marginBottom: 40,
+    color: '#555',
+  },
+  button: {
+    backgroundColor: Colors.primary,
+    padding: 16,
+    borderRadius: 10,
+    alignItems: 'center',
+    marginBottom: 14,
+  },
+  buttonText: {
+    color: '#fff',
+    fontWeight: 'bold',
+  },
+  buttonOutline: {
+    borderWidth: 2,
+    borderColor: Colors.primary,
+    padding: 16,
+    borderRadius: 10,
+    alignItems: 'center',
+  },
+  buttonOutlineText: {
+    color: Colors.primary,
+    fontWeight: 'bold',
+  },
+});
+>>>>>>> a25218992487378809772ad7ab17646154f81fac

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import React, { useEffect, useRef } from 'react';
 import {
   View,
@@ -8,10 +9,15 @@ import {
   Image,
   ActivityIndicator,
 } from 'react-native';
+=======
+import React, { useEffect } from 'react';
+import { View, ActivityIndicator, StyleSheet } from 'react-native';
+>>>>>>> a25218992487378809772ad7ab17646154f81fac
 import Colors from '../constants/colors';
 import { getToken } from '../utils/storage';
 
 const SplashScreen = ({ navigation }) => {
+<<<<<<< HEAD
   const logoScale = useRef(new Animated.Value(0.85)).current;
   const fadeText = useRef(new Animated.Value(0)).current;
 
@@ -42,10 +48,26 @@ const SplashScreen = ({ navigation }) => {
       if (token) navigation.replace('MainApp');
       else navigation.replace('Login');
     }, 1800);
+=======
+  useEffect(() => {
+    checkAuth();
+  }, []);
+
+  const checkAuth = async () => {
+    const token = await getToken();
+
+    if (token) {
+   navigation.replace('MainApp');
+   
+    } else {
+      navigation.replace('Login');
+    }
+>>>>>>> a25218992487378809772ad7ab17646154f81fac
   };
 
   return (
     <View style={styles.container}>
+<<<<<<< HEAD
       <StatusBar barStyle="dark-content" />
 
       <Animated.Image
@@ -67,6 +89,9 @@ const SplashScreen = ({ navigation }) => {
         size="small"
         color={Colors.primary}
       />
+=======
+      <ActivityIndicator size="large" color={Colors.primary} />
+>>>>>>> a25218992487378809772ad7ab17646154f81fac
     </View>
   );
 };
@@ -76,6 +101,7 @@ export default SplashScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+<<<<<<< HEAD
     backgroundColor: '#ffffff',
     justifyContent: 'center',
     alignItems: 'center',
@@ -98,3 +124,10 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
 });
+=======
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: Colors.background,
+  },
+});
+>>>>>>> a25218992487378809772ad7ab17646154f81fac

@@ -16,7 +16,11 @@ const AppNavigator = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
+<<<<<<< HEAD
         initialRouteName="Splash"
+=======
+        initialRouteName="Login"
+>>>>>>> a25218992487378809772ad7ab17646154f81fac
         screenOptions={{ headerShown: false }}
       >
         {/* 🔐 Auth flow */}
